@@ -1,5 +1,6 @@
 import { getSettings, KEEP_ORIGINAL } from "./settings.mjs";
 import { canEncode, transcodeImage } from "./images.mjs";
+import { buildUniqueName, getExtension } from "./filenames.mjs";
 
 /**
  * Clipboard flavours we know how to turn into an attachment, in decreasing
@@ -17,22 +18,6 @@ const TYPES = [
     "text/unicode",
     "text/plain"
 ];
-
-const EXTENSIONS = {
-    "image/png": "png",
-    "image/jpeg": "jpg",
-    "image/jpg": "jpg",
-    "image/webp": "webp",
-    "image/avif": "avif",
-    "image/gif": "gif",
-    "text/html": "html",
-    "text/unicode": "txt",
-    "text/plain": "txt"
-};
-
-function getFileName(type, index) {
-    return `document_${index}.${EXTENSIONS[type] ?? "txt"}`;
-}
 
 function isImage(type) {
     return type.startsWith("image/");
@@ -88,6 +73,20 @@ async function readClipboard(supportedTypes) {
 }
 
 /**
+ * Names of the attachments already present in the message, lower cased, so that
+ * generated names never collide with them.
+ */
+async function getTakenNames(tabId) {
+    let attachments = await browser.compose.listAttachments(tabId);
+    return new Set(
+        attachments
+            .map(attachment => attachment.name)
+            .filter(Boolean)
+            .map(name => name.toLowerCase())
+    );
+}
+
+/**
  * Creates attachments in the given compose tab from the current clipboard
  * content.
  *
@@ -107,10 +106,9 @@ export async function insertFromClipboard(tab) {
         return 0;
     }
 
-    // Start index at the number of already existing attachments so new
-    // filenames don't collide with attachments already in the message.
-    let existingAttachments = await browser.compose.listAttachments(tab.id);
-    let index = existingAttachments.length + 1;
+    let takenNames = await getTakenNames(tab.id);
+    // One point in time for the whole batch keeps multi item pastes together.
+    let date = new Date();
     let created = 0;
 
     for (let clipboardItem of clipboardItems) {
@@ -131,10 +129,17 @@ export async function insertFromClipboard(tab) {
             type = converted.type;
         }
 
-        await browser.compose.addAttachment(tab.id, {
-            file: new File([blob], getFileName(type, index), { type })
+        let name = buildUniqueName({
+            prefix: settings.filenamePrefix,
+            scheme: settings.filenameScheme,
+            extension: getExtension(type),
+            takenNames,
+            date
         });
-        index++;
+
+        await browser.compose.addAttachment(tab.id, {
+            file: new File([blob], name, { type })
+        });
         created++;
     }
 

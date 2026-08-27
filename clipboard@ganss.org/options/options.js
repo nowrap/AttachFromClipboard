@@ -4,9 +4,11 @@ import {
   TARGET_IMAGE_FORMATS,
   clampMaxDimension,
   clampQuality,
-  getSettings
+  getSettings,
+  sanitizePrefix
 } from "../settings.mjs";
 import { canEncode } from "../images.mjs";
+import { buildUniqueName, getExtension } from "../filenames.mjs";
 
 const FORMAT_LABELS = {
   "image/jpeg": "JPEG (.jpg)",
@@ -18,7 +20,8 @@ const FORMAT_LABELS = {
 const elements = {};
 for (let id of [
   "imageFormat", "imageQuality", "imageQualityValue", "qualityRow", "qualityHint",
-  "maxDimension", "unsupportedHint"
+  "maxDimension", "filenamePrefix", "filenameScheme", "filenamePreview",
+  "unsupportedHint"
 ]) {
   elements[id] = document.getElementById(id);
 }
@@ -65,6 +68,18 @@ function updateQualityVisibility() {
   elements.qualityHint.hidden = !lossy;
 }
 
+function updatePreview() {
+  let format = elements.imageFormat.value;
+  let extension = format == KEEP_ORIGINAL ? "png" : getExtension(format);
+  let name = buildUniqueName({
+    prefix: sanitizePrefix(elements.filenamePrefix.value),
+    scheme: elements.filenameScheme.value,
+    extension,
+    takenNames: new Set()
+  });
+  elements.filenamePreview.textContent = name;
+}
+
 function updateQualityLabel() {
   elements.imageQualityValue.textContent = `${elements.imageQuality.value} %`;
 }
@@ -86,13 +101,17 @@ if (!elements.imageFormat.value) {
 }
 elements.imageQuality.value = Math.round(settings.imageQuality * 100);
 elements.maxDimension.value = settings.maxDimension || 0;
+elements.filenamePrefix.value = settings.filenamePrefix;
+elements.filenameScheme.value = settings.filenameScheme;
 
 updateQualityLabel();
 updateQualityVisibility();
+updatePreview();
 
 elements.imageFormat.addEventListener("change", async event => {
   await save({ imageFormat: event.target.value });
   updateQualityVisibility();
+  updatePreview();
 });
 
 elements.imageQuality.addEventListener("input", () => {
@@ -106,4 +125,17 @@ elements.maxDimension.addEventListener("change", async event => {
   let value = clampMaxDimension(event.target.value);
   event.target.value = value;
   await save({ maxDimension: value });
+});
+
+elements.filenamePrefix.addEventListener("input", updatePreview);
+elements.filenamePrefix.addEventListener("change", async event => {
+  let value = sanitizePrefix(event.target.value);
+  event.target.value = value;
+  await save({ filenamePrefix: value });
+  updatePreview();
+});
+
+elements.filenameScheme.addEventListener("change", async event => {
+  await save({ filenameScheme: event.target.value });
+  updatePreview();
 });

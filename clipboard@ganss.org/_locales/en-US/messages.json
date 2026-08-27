@@ -58,5 +58,26 @@
     },
     "pixels": {
         "message": "px (0 = unlimited)"
+    },
+    "sectionFilenames": {
+        "message": "File names"
+    },
+    "filenamePrefix": {
+        "message": "File name prefix:"
+    },
+    "filenamePrefixHint": {
+        "message": "The part before the number, e.g. document, screenshot or clipboard."
+    },
+    "filenameScheme": {
+        "message": "Numbering:"
+    },
+    "filenameSchemeCounter": {
+        "message": "Numbered (1, 2, 3 …)"
+    },
+    "filenameSchemeTimestamp": {
+        "message": "Date and time"
+    },
+    "filenamePreview": {
+        "message": "Example:"
     }
 }

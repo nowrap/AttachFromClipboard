@@ -27,8 +27,18 @@ export const DEFAULTS = {
     // Encoder quality for lossy formats, 0.1 - 1.0.
     imageQuality: 0.82,
     // Longest edge in pixels the image is scaled down to, 0 disables scaling.
-    maxDimension: 0
+    maxDimension: 0,
+    // Leading part of the generated attachment file names.
+    filenamePrefix: "clipboard",
+    // How the part after the prefix is built, see FILENAME_SCHEMES.
+    filenameScheme: "counter"
 };
+
+/**
+ * counter   - clipboard-1.png, numbered per message
+ * timestamp - clipboard-20260827-143045.png
+ */
+export const FILENAME_SCHEMES = ["counter", "timestamp"];
 
 export function clampQuality(value) {
     let quality = Number(value);
@@ -44,6 +54,18 @@ export function clampMaxDimension(value) {
         return 0;
     }
     return Math.min(20000, Math.max(16, dimension));
+}
+
+/**
+ * Strips everything from a user supplied file name prefix that has no business
+ * being in a file name.
+ */
+export function sanitizePrefix(value) {
+    let prefix = String(value ?? "")
+        .replace(/[\\/:*?"<>|\x00-\x1f]/g, "")
+        .replace(/^[.\s]+|[.\s]+$/g, "")
+        .trim();
+    return prefix || DEFAULTS.filenamePrefix;
 }
 
 /**
@@ -64,6 +86,10 @@ export async function getSettings() {
         imageQuality: stored.imageQuality === undefined
             ? DEFAULTS.imageQuality
             : clampQuality(stored.imageQuality),
-        maxDimension: clampMaxDimension(stored.maxDimension)
+        maxDimension: clampMaxDimension(stored.maxDimension),
+        filenamePrefix: sanitizePrefix(stored.filenamePrefix ?? DEFAULTS.filenamePrefix),
+        filenameScheme: FILENAME_SCHEMES.includes(stored.filenameScheme)
+            ? stored.filenameScheme
+            : DEFAULTS.filenameScheme
     };
 }

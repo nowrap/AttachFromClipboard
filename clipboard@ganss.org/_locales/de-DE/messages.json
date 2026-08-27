@@ -58,5 +58,26 @@
     },
     "pixels": {
         "message": "px (0 = unbegrenzt)"
+    },
+    "sectionFilenames": {
+        "message": "Dateinamen"
+    },
+    "filenamePrefix": {
+        "message": "Präfix für Dateinamen:"
+    },
+    "filenamePrefixHint": {
+        "message": "Der Teil vor der Nummer, z. B. Dokument, Screenshot oder Zwischenablage."
+    },
+    "filenameScheme": {
+        "message": "Nummerierung:"
+    },
+    "filenameSchemeCounter": {
+        "message": "Durchnummeriert (1, 2, 3 …)"
+    },
+    "filenameSchemeTimestamp": {
+        "message": "Datum und Uhrzeit"
+    },
+    "filenamePreview": {
+        "message": "Beispiel:"
     }
 }

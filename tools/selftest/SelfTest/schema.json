@@ -1,0 +1,62 @@
+[
+  {
+    "namespace": "SelfTest",
+    "functions": [
+      {
+        "name": "getOutputPath",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "writeReport",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "path",
+            "type": "string"
+          },
+          {
+            "name": "json",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "checkComposeMenus",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "quit",
+        "type": "function",
+        "async": true,
+        "parameters": []
+      },
+      {
+        "name": "log",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "message",
+            "type": "string"
+          }
+        ]
+      },
+      {
+        "name": "clickAttachMenu",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          {
+            "name": "elementId",
+            "type": "string"
+          }
+        ]
+      }
+    ]
+  }
+]

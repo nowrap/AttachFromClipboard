@@ -8,7 +8,8 @@
   },
   "scripts": {
     "test": "node --test",
-    "dist": "gulp dist"
+    "dist": "gulp dist",
+    "selftest": "node tools/run-selftest.mjs"
   },
   "author": "Michael Ganss",
   "license": "MIT",

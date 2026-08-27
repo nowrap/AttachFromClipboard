@@ -29,13 +29,16 @@ fs.cpSync(path.join(harness, "SelfTest"), path.join(addonTarget, "api", "SelfTes
 fs.cpSync(path.join(harness, "selftest.mjs"), path.join(addonTarget, "selftest.mjs"));
 
 // Declare the extra experiment API and drop the version bound, so the profile
-// never disables the add-on for compatibility reasons.
+// never app-disables the add-on for compatibility reasons.
 const manifestPath = path.join(addonTarget, "manifest.json");
 const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 manifest.experiment_apis.SelfTest = {
     schema: "api/SelfTest/schema.json",
     parent: { scopes: ["addon_parent"], paths: [["SelfTest"]], script: "api/SelfTest/implementation.js" }
 };
+for (const key of ["applications", "browser_specific_settings"]) {
+    delete manifest[key]?.gecko?.strict_max_version;
+}
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
 
 // Kick off the self test once the background script has finished its setup.

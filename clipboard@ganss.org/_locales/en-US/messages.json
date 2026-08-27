@@ -1,4 +1,7 @@
 {
+    "extensionDescription": {
+        "message": "Create message attachments directly from the system clipboard."
+    },
     "attachFromClipboard.accesskey": {
         "message": "c"
     },
@@ -22,5 +25,8 @@
     },
     "default_image_format": {
         "message": "Default"
+    },
+    "commandDescription": {
+        "message": "Attach from clipboard"
     }
 }

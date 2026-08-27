@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Attach from Clipboard",
-  "description": "Create message attachments directly from the system clipboard.",
+  "description": "__MSG_extensionDescription__",
   "version": "3.0",
   "author": "Michael Ganss",
   "homepage_url": "https://github.com/mganss/AttachFromClipboard",
@@ -21,7 +21,7 @@
       "suggested_key": {
         "default": "Ctrl+Shift+I"
       },
-      "description": "__MSG_errorTitle__"
+      "description": "__MSG_commandDescription__"
     }
   },
   "options_ui": {

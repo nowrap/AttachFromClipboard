@@ -1,4 +1,7 @@
 {
+    "extensionDescription": {
+        "message": "Erstellt Anhänge direkt aus der Zwischenablage."
+    },
     "attachFromClipboard.accesskey": {
         "message": "Z"
     },
@@ -22,5 +25,8 @@
     },
     "default_image_format": {
         "message": "Standard"
+    },
+    "commandDescription": {
+        "message": "Aus Zwischenablage anfügen"
     }
 }

@@ -1,13 +1,14 @@
 {
-  "name": "clipboard-attachment",
-  "version": "1.0.0",
-  "description": "",
+  "name": "attach-from-clipboard",
+  "version": "3.0.0",
+  "description": "Thunderbird add-on that creates message attachments from the system clipboard.",
   "devDependencies": {
     "gulp": "^5.0.0",
     "gulp-zip": "^6.0.0"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test",
+    "dist": "gulp dist"
   },
   "author": "Michael Ganss",
   "license": "MIT",

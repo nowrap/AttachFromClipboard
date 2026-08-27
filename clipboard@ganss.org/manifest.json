@@ -54,6 +54,7 @@
     "clipboardRead",
     "compose",
     "menus",
+    "notifications",
     "storage"
   ]
 }

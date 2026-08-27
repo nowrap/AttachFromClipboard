@@ -14,11 +14,34 @@ browser.windows.onCreated.addListener(async window => {
     }
 });
 
+async function reportError(error) {
+    console.error("Attach from Clipboard:", error);
+    try {
+        await browser.notifications.create({
+            type: "basic",
+            iconUrl: browser.runtime.getURL("assets/icon.svg"),
+            title: browser.i18n.getMessage("errorTitle"),
+            message: `${browser.i18n.getMessage("errorMessage")}\n${error?.message ?? error}`
+        });
+    } catch (e) {
+        // Notifications are a nicety, never let them mask the original error.
+        console.error("Attach from Clipboard: could not show notification", e);
+    }
+}
+
+async function insertFromClipboard(tab) {
+    try {
+        await clipboard.insertFromClipboard(tab);
+    } catch (e) {
+        await reportError(e);
+    }
+}
+
 messenger.commands.onCommand.addListener((name, tab) => {
     if (name == "insert_from_clipboard") {
-        clipboard.insertFromClipboard(tab);
+        insertFromClipboard(tab);
     }
 })
 messenger.AttachMenu.onClicked.addListener(tab => {
-    clipboard.insertFromClipboard(tab);
+    insertFromClipboard(tab);
 });
